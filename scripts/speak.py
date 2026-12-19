@@ -17,6 +17,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 
 
 DEFAULT_VOICE = "zh-CN-XiaoxiaoNeural"
@@ -83,9 +84,14 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--text", help="Text to speak")
     group.add_argument("--text-file", help="Path to a UTF-8 file containing the text")
-    parser.add_argument("--output", default="小布说.mp3", help="Output mp3 path")
+    parser.add_argument("--output", default=None,
+                        help="Output mp3 path. Default: 小布说_HHMMSS.mp3 (unique name avoids player caching)")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts voice id")
     args = parser.parse_args()
+
+    # Unique default filename prevents media players from caching a stale file
+    if args.output is None:
+        args.output = f"小布说_{datetime.now().strftime('%H%M%S')}.mp3"
 
     text = args.text if args.text is not None else open(
         args.text_file, "r", encoding="utf-8"

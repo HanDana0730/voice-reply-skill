@@ -22,13 +22,13 @@ agent_created: true
 调用 bundled 脚本（路径为本 skill 目录下的 `scripts/speak.py`）：
 
 ```bash
-python <skill-dir>/scripts/speak.py --text "要念的内容" --output "小布说.mp3"
+python <skill-dir>/scripts/speak.py --text "要念的内容"
 ```
 
 参数：
 - `--text`：直接传文本。若文本含引号、换行等特殊字符，改用 `--text-file`
 - `--text-file`：从 UTF-8 文本文件读取内容（推荐用于长文本）
-- `--output`：输出 mp3 路径，默认 `小布说.mp3`
+- `--output`：输出 mp3 路径。**默认自动生成带时间戳的文件名**（如 `小布说_233049.mp3`）。⚠️ 不要为每轮回复固定用同一个文件名——播放器/预览面板会缓存旧音频，导致只听到第一次的短版本。每轮必须用唯一文件名。
 - `--voice`：音色 ID，默认 `zh-CN-XiaoxiaoNeural`（晓晓，女声温暖）
 
 ### 处理长文本或特殊字符
@@ -57,7 +57,7 @@ python <skill-dir>/scripts/speak.py --text-file tts_input.txt --output "小布�
 当用户要求"每轮回复都语音播报"时：
 
 1. 把本轮回复的核心内容（做了什么、发现什么、结论）整理成口语化短句
-2. 用脚本生成 mp3，输出文件名固定（如 `小布说.mp3`），便于用户找到
+2. 用脚本生成 mp3，**不指定 `--output`**，让它自动生成带时间戳的唯一文件名
 3. 用 `present_files` 展示该 mp3，用户点开播放
 4. 文字回复压缩为要点——语音是主要传递方式，文字是补充
 
